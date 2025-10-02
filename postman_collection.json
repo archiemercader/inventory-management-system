@@ -1,0 +1,448 @@
+{
+  "info": {
+    "name": "Inventory Management API",
+    "description": "Complete API collection for the ImmuDB-based Inventory Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "your-secure-api-key",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "your-secure-api-key",
+      "type": "string"
+    },
+    {
+      "key": "user_email",
+      "value": "test@example.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"name\": \"Laptop\",\n  \"description\": \"Gaming Laptop\",\n  \"price\": 1299.99,\n  \"quantity\": 50,\n  \"category\": \"Electronics\",\n  \"supplier\": \"TechCorp\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by SKU",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/PROD-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "PROD-001"]
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"name\": \"Laptop Pro\",\n  \"description\": \"Professional Gaming Laptop\",\n  \"price\": 1399.99,\n  \"quantity\": 50,\n  \"category\": \"Electronics\",\n  \"supplier\": \"TechCorp\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/products/PROD-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "PROD-001"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/products/PROD-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "products", "PROD-001"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "item": [
+        {
+          "name": "Create Transaction - IN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"type\": \"IN\",\n  \"quantity\": 20,\n  \"reason\": \"Purchase Order #123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/inventory/transaction",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "transaction"]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction - OUT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"type\": \"OUT\",\n  \"quantity\": 5,\n  \"reason\": \"Sale Order #456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/inventory/transaction",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "transaction"]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction - ADJUSTMENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"PROD-001\",\n  \"type\": \"ADJUSTMENT\",\n  \"quantity\": -2,\n  \"reason\": \"Damaged items removed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/inventory/transaction",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "transaction"]
+            }
+          }
+        },
+        {
+          "name": "Get Product History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/inventory/history/PROD-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "history", "PROD-001"]
+            }
+          }
+        },
+        {
+          "name": "Get Inventory Snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/inventory/snapshot",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "snapshot"]
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/inventory/low-stock?threshold=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "inventory", "low-stock"],
+              "query": [
+                {
+                  "key": "threshold",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Verify Transaction",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/audit/verify/:transaction_id",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit", "verify", ":transaction_id"],
+              "variable": [
+                {
+                  "key": "transaction_id",
+                  "value": "replace-with-actual-transaction-id"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product Audit Trail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/audit/product/PROD-001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit", "product", "PROD-001"]
+            }
+          }
+        },
+        {
+          "name": "Integrity Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/audit/integrity-check",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit", "integrity-check"]
+            }
+          }
+        },
+        {
+          "name": "Audit Timeline",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{api_key}}"
+              },
+              {
+                "key": "x-user-email",
+                "value": "{{user_email}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/audit/timeline?limit=50&offset=0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "audit", "timeline"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

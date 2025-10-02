@@ -368,6 +368,37 @@ Common HTTP status codes:
 
 ## Testing
 
+### Using Postman Collection
+
+Added a Postman collection is included in `postman_collection.json` with all API endpoints pre-configured.
+
+**Import the Collection:**
+
+1. Open Postman
+2. Click **Import** button (top left)
+3. Select **File** tab
+4. Click **Choose Files** and select `postman_collection.json` from the project directory
+5. Click **Import**
+
+**Configure Variables:**
+
+After importing, configure the collection variables:
+
+1. Select the **Inventory Management API** collection
+2. Go to the **Variables** tab
+3. Update the following variables if needed:
+   - `base_url`: Default is `http://localhost:3000`
+   - `api_key`: Your API key from `.env` (default: `your-secure-api-key`)
+   - `user_email`: Email for tracking operations (default: `test@example.com`)
+
+**Available Endpoints:**
+
+The collection includes all API endpoints organized by category:
+- **Health Check**: Verify service status
+- **Products**: Create, read, update, delete products
+- **Inventory**: Record transactions, view history, check stock levels
+- **Audit**: Verify transactions, check integrity, view audit trails
+
 ### Manual Testing with cURL
 
 Create a product:
@@ -435,6 +466,7 @@ curl http://localhost:3000/api/audit/verify/<transaction-id> \
 ├── docker-compose.yml
 ├── Dockerfile
 ├── package.json
+├── postman_collection.json
 ├── .env
 └── .env.example
 ```
