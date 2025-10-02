@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  immudb:
+    image: codenotary/immudb:latest
+    container_name: inventory-immudb
+    ports:
+      - "${IMMUDB_PORT}:3322"
+      - "9497:9497"
+    environment:
+      IMMUDB_ADMIN_PASSWORD: ${IMMUDB_PASSWORD}
+    volumes:
+      - immudb-data:/var/lib/immudb
+    networks:
+      - inventory-network
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory-app
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      NODE_ENV: ${NODE_ENV}
+      PORT: ${PORT}
+      IMMUDB_HOST: immudb
+      IMMUDB_PORT: ${IMMUDB_PORT}
+      IMMUDB_USER: ${IMMUDB_USER}
+      IMMUDB_PASSWORD: ${IMMUDB_PASSWORD}
+      IMMUDB_DATABASE: ${IMMUDB_DATABASE}
+      API_KEY: ${API_KEY}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      - immudb
+    networks:
+      - inventory-network
+    restart: unless-stopped
+    command: npm start
+
+volumes:
+  immudb-data:
+
+networks:
+  inventory-network:
+    driver: bridge
